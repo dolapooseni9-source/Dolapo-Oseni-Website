@@ -8,11 +8,11 @@
 
 :root {
   color-scheme: dark;
-  --bg-canvas: #070709;
-  --bg-charcoal: #111116;
-  --bg-elevated: #17171f;
-  --text-primary: #f5f5f7;
-  --text-secondary: #b8b8c4;
+  --bg-canvas: #060608;
+  --bg-charcoal: #0f0f15;
+  --bg-elevated: #16161f;
+  --text-primary: #f6f6f9;
+  --text-secondary: #b9b9c7;
   --accent-pink: #ff3b8b;
   --accent-pink-soft: #ff88bc;
   --hairline: rgba(255, 255, 255, 0.09);
@@ -39,19 +39,58 @@ body {
   color: #ffffff;
 }
 
-/* Subtle architectural grid overlay used delicately in hero/section headers */
+/* Subtle architectural grid overlay */
 .bg-subtle-grid {
   background-image:
     linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-  background-size: 64px 64px;
+  background-size: 72px 72px;
+}
+
+/* Two-tone animated gradient accent text (inspired by modern dark studio typography) */
+@keyframes gradientShimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.text-gradient-pink {
+  background: linear-gradient(110deg, #ff4794 0%, #ffb4d5 48%, #ff3b8b 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradientShimmer 7s ease-in-out infinite;
+}
+
+/* Subtle ambient glow drift */
+@keyframes ambientPulse {
+  0%,
+  100% {
+    opacity: 0.65;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: translate3d(0, -10px, 0) scale(1.04);
+  }
+}
+
+.ambient-drift {
+  animation: ambientPulse 10s ease-in-out infinite;
 }
 
 /* Entrance animations */
 @keyframes fadeRise {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(16px);
   }
   to {
     opacity: 1;
@@ -59,8 +98,21 @@ body {
   }
 }
 
+@keyframes imageCurtainReveal {
+  from {
+    opacity: 0.25;
+    clip-path: inset(10% 0 0 0 round 1.5rem);
+    transform: scale(1.04);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0 round 1.5rem);
+    transform: scale(1);
+  }
+}
+
 .animate-fade-rise {
-  animation: fadeRise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: fadeRise 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .animate-delay-1 {
@@ -73,6 +125,31 @@ body {
 
 .animate-delay-3 {
   animation-delay: 240ms;
+}
+
+.animate-delay-4 {
+  animation-delay: 320ms;
+}
+
+.animate-image-reveal {
+  animation: imageCurtainReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Scroll reveal helper (progressive enhancement: defaults visible in SSR) */
+.scroll-reveal {
+  transition:
+    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.scroll-reveal[data-reveal-state="pending"] {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+.scroll-reveal[data-reveal-state="visible"] {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 /* Splash screen overlay animation (5 seconds total) */
@@ -134,11 +211,22 @@ html[data-splash="skip"] .splash-overlay {
     scroll-behavior: auto;
   }
 
+  .text-gradient-pink,
+  .ambient-drift,
   .animate-fade-rise,
   .animate-delay-1,
   .animate-delay-2,
-  .animate-delay-3 {
+  .animate-delay-3,
+  .animate-delay-4,
+  .animate-image-reveal {
     animation: none;
+  }
+
+  .scroll-reveal,
+  .scroll-reveal[data-reveal-state="pending"] {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 
   .splash-overlay,

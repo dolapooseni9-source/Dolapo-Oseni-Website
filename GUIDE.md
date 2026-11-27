@@ -10,39 +10,47 @@ Almost everything you will ever want to edit is inside one single file:
 
 Inside that file, you can update:
 
-- **Your Name & Role Line**: `owner.name`, `owner.roleLine`, `owner.availabilityLabel`
+- **Your Name & Tagline**: `owner.name`, `owner.roleLine`, `owner.availabilityLabel`, `hero`
 - **Public Email**: `owner.email` (`dolapooseni9@gmail.com`)
 - **Calendly Call Link**: `owner.calendlyUrl`
-  - Right now this is `""` (empty), so the call button says **"Request a call"** and opens a pre-filled email.
-  - When you have your real public Calendly link (for example, `https://calendly.com/your-link/30min`), paste it inside the quotes. The button will automatically switch to **"Book a call"** and open Calendly directly.
-- **Home & About Text**: `hero`, `intro`, and `about.bioParagraphs`
+  - Currently `""` (empty), so call buttons display **"Request a call"** and open a pre-filled email.
+  - Paste your real public Calendly link inside the quotes when ready and it will automatically switch to **"Book a call"**.
+- **Services**: `services.groups` (currently organized around the 13 services you provided)
+- **Google Drive Portfolio URL**: `googleDrive.url` and `googleDrive.buttonLabel`
 - **Freelance Profile Links**: `profiles` (LinkedIn, Upwork, Contra, Hubstaff, Paperza, Fiverr)
-- **Portfolio Projects**: `projects` (currently empty `[]`)
-- **Client Reviews**: `reviews` (currently empty `[]`)
-  - Note: The **Reviews** navigation link and section stay hidden until you add at least one real review to `reviews`.
+- **Self-Initiated Concept Studies**: `concepts` (3 fictional showcase studies clearly labeled `"Self-initiated concept — not client work"`)
+- **Client Case Studies**: `projects` (add real paid client projects here when ready)
+- **Client Testimonials**: `reviews` (currently displays your 19 supplied testimonials)
 
-## 2. Updating Your Portrait Photo
+## 2. Google Drive Portfolio Sharing Settings (Important)
 
-Your current portrait is already stored at `public/images/dolapo-portrait.jpg` and active on the Home and About pages. To swap it later:
+Your **"View Portfolio & Samples"** button links directly to your Google Drive folder (`googleDrive.url` in `src/data/siteContent.ts`).
+
+For visitors to be able to open that folder without requesting permission:
+
+1. Open the folder in Google Drive and click **Share**.
+2. Under **General access**, set it to **Anyone with the link**.
+3. Set the role dropdown to **Viewer** (**never** choose *Editor* or *Commenter*).
+4. Review every file inside that folder to confirm you have permission to share it publicly.
+
+## 3. Updating Your Portrait Photo
+
+Your portrait is saved at `public/images/dolapo-portrait.jpg` and displayed on the About page. To swap it later:
 
 1. Copy your new image (`.jpg`, `.png`, or `.webp`) into `public/images/`.
-2. Open `src/data/siteContent.ts` and update `about.portrait.src` to match the filename (for example `"/images/new-photo.jpg"`).
-3. Update `about.portrait.alt` to describe the new photo.
+2. Open `src/data/siteContent.ts` and update `about.portrait.src` and `about.portrait.alt`.
 
-## 3. Where Your Connected "DO" Logo Lives
+## 4. Where Your Connected "DO" Logo Lives
 
-Your custom connected/interlocking **DO** monogram is stored in two places:
-
-- **Website Logo Component**: `src/components/DoMonogram.tsx` (used in the top header, intro splash screen, home emblem, portrait placeholder, and 404 page)
+- **Website Logo Component**: `src/components/DoMonogram.tsx`
 - **Browser Tab Icon (Favicon)**: `src/app/icon.svg`
 
-If you want to change the pink color (`#FF3B8B` / `#FF88BC`) or stroke thickness later, those two SVG files are the only files to edit.
+## 5. Previewing & Checking Locally
 
-## 4. Previewing Your Website Locally
+Run these commands inside `C:\Dolapo Oseni Website`:
 
-Open a terminal inside this project folder (`c:\Dolapo Oseni Website`) and run:
-
-- Start development server: `npm.cmd run dev` (then open `http://localhost:3000` in your browser)
-- Check code & types before publishing: `npm.cmd run lint`, `npm.cmd run typecheck`, `npm.cmd run build`
-
-*(Tip: On Windows PowerShell, using `npm.cmd` avoids PowerShell script execution policy errors.)*
+- Development preview: `npm.cmd run dev` (open `http://localhost:3000`)
+- Quality checks (run one at a time):
+  - `npm.cmd run lint`
+  - `npm.cmd run typecheck`
+  - `npm.cmd run build`

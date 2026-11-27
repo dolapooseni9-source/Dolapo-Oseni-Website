@@ -3,7 +3,13 @@ import { siteContent } from "@/data/siteContent";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = siteContent.seo.siteUrl;
-  const routes = ["", "/about", "/work", "/contact"];
+  const routes = [
+    "",
+    "/about",
+    "/work",
+    ...siteContent.concepts.map((c) => `/work/${c.slug}`),
+    "/contact",
+  ];
 
   if (siteContent.reviews.length > 0) {
     routes.push("/reviews");

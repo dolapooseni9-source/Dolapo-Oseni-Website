@@ -12,9 +12,8 @@ export function getNavItems(): NavItem[] {
     { label: "Portfolio", href: "/work" },
   ];
 
-  // Show Reviews navigation only when real review content is supplied.
   if (siteContent.reviews.length > 0) {
-    items.push({ label: "Reviews", href: "/reviews" });
+    items.push({ label: "Testimonials", href: "/reviews" });
   }
 
   items.push({ label: "Contact", href: "/contact" });
