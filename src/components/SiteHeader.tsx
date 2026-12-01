@@ -83,13 +83,8 @@ export function SiteHeader() {
           <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/12 bg-[#111117] transition-all duration-200 group-hover:border-[#FF3B8B]/65 group-hover:shadow-[0_0_20px_rgba(255,59,139,0.2)]">
             <DoMonogram size={30} decorative />
           </span>
-          <span className="flex flex-col">
-            <span className="text-sm font-semibold tracking-tight text-[#F6F6F9] sm:text-[15px]">
-              {siteContent.owner.name}
-            </span>
-            <span className="hidden text-[11px] font-medium tracking-[0.04em] text-[#A1A1B2] sm:block">
-              {siteContent.owner.roleLine}
-            </span>
+          <span className="text-sm font-semibold tracking-tight text-[#F6F6F9] sm:text-[15px]">
+            {siteContent.owner.name}
           </span>
         </Link>
 

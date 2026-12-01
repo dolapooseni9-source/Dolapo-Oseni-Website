@@ -59,18 +59,13 @@ export default function AboutPage() {
                   className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#070709]/85 via-transparent to-[#070709]/15"
                 />
                 <div className="absolute inset-x-4 bottom-4 flex items-center justify-between rounded-2xl border border-white/12 bg-[#09090D]/85 px-4 py-2.5 backdrop-blur-md">
-                  <div>
-                    <p className="flex items-center gap-2 text-sm font-semibold text-[#F6F6F9]">
-                      <span
-                        aria-hidden="true"
-                        className="radar-ping relative inline-flex h-2 w-2 rounded-full bg-[#FF3B8B]"
-                      />
-                      <span>{siteContent.owner.name}</span>
-                    </p>
-                    <p className="text-[11px] text-[#B9B9C7]">
-                      {siteContent.owner.roleLine}
-                    </p>
-                  </div>
+                  <p className="flex items-center gap-2 text-sm font-semibold text-[#F6F6F9]">
+                    <span
+                      aria-hidden="true"
+                      className="radar-ping relative inline-flex h-2 w-2 rounded-full bg-[#FF3B8B]"
+                    />
+                    <span>{siteContent.owner.name}</span>
+                  </p>
                   <DoMonogram size={28} decorative />
                 </div>
               </div>

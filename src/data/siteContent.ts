@@ -72,7 +72,6 @@ export interface SiteContent {
   owner: {
     name: string;
     monogram: string;
-    roleLine: string;
     email: string;
     calendlyUrl: string;
     availabilityLabel: string;
@@ -168,7 +167,6 @@ export const siteContent: SiteContent = {
   owner: {
     name: "Dolapo Oseni",
     monogram: "DO",
-    roleLine: "Digital Services & Freelance Portfolio",
     email: "dolapooseni9@gmail.com",
     // Paste your public Calendly event URL here (example: "https://calendly.com/your-handle/30min").
     // Leave empty ("") to show the email-based "Request a call" option instead.
