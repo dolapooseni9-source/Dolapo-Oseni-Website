@@ -18,7 +18,6 @@ Inside that file, you can update:
 - **Services**: `services.groups` (currently organized around the 13 services you provided)
 - **Google Drive Portfolio URL**: `googleDrive.url` and `googleDrive.buttonLabel`
 - **Freelance Profile Links**: `profiles` (LinkedIn, Upwork, Contra, Hubstaff, Paperza, Fiverr)
-- **Self-Initiated Concept Studies**: `concepts` (3 fictional showcase studies clearly labeled `"Self-initiated concept — not client work"`)
 - **Client Case Studies**: `projects` (add real paid client projects here when ready)
 - **Client Testimonials**: `reviews` (currently displays your 19 supplied testimonials)
 

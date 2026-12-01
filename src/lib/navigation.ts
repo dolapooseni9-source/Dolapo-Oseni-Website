@@ -9,6 +9,7 @@ export function getNavItems(): NavItem[] {
   const items: NavItem[] = [
     { label: "Home", href: "/" },
     { label: "About", href: "/about" },
+    { label: "Why Work With Me", href: "/why-choose-me" },
     { label: "Portfolio", href: "/work" },
   ];
 

@@ -32,8 +32,15 @@ export default function AboutPage() {
 
       {/* Portrait Reveal + Biography Split */}
       <div className="mt-14 grid items-start gap-10 border-b border-white/10 pb-18 lg:grid-cols-12 lg:gap-12">
-        <div className="lg:col-span-5">
-          <div className="animate-image-reveal relative overflow-hidden rounded-3xl border border-white/12 bg-[#111117] shadow-[0_24px_70px_rgba(0,0,0,0.65)]">
+        <div className="relative lg:col-span-5">
+          <div
+            aria-hidden="true"
+            className="orbit-slow pointer-events-none absolute -left-8 -top-8 hidden h-32 w-32 rounded-full border border-[#FF3B8B]/20 lg:block"
+          >
+            <span className="absolute left-1/2 top-0 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#FF88BC] shadow-[0_0_12px_#FF88BC]" />
+          </div>
+
+          <div className="card-aura-frame group animate-image-reveal relative overflow-hidden rounded-3xl border border-white/14 bg-[#111117] shadow-[0_24px_75px_rgba(255,59,139,0.14)] transition-all duration-300 hover:border-[#FF3B8B]/50">
             {hasPortrait ? (
               <div className="relative aspect-[4/5] w-full overflow-hidden">
                 <Image
@@ -45,7 +52,7 @@ export default function AboutPage() {
                   fill
                   priority
                   sizes="(max-width: 1024px) 100vw, 40vw"
-                  className="object-cover object-[50%_20%]"
+                  className="object-cover object-[50%_20%] transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                 />
                 <div
                   aria-hidden="true"
@@ -53,8 +60,12 @@ export default function AboutPage() {
                 />
                 <div className="absolute inset-x-4 bottom-4 flex items-center justify-between rounded-2xl border border-white/12 bg-[#09090D]/85 px-4 py-2.5 backdrop-blur-md">
                   <div>
-                    <p className="text-sm font-semibold text-[#F6F6F9]">
-                      {siteContent.owner.name}
+                    <p className="flex items-center gap-2 text-sm font-semibold text-[#F6F6F9]">
+                      <span
+                        aria-hidden="true"
+                        className="radar-ping relative inline-flex h-2 w-2 rounded-full bg-[#FF3B8B]"
+                      />
+                      <span>{siteContent.owner.name}</span>
                     </p>
                     <p className="text-[11px] text-[#B9B9C7]">
                       {siteContent.owner.roleLine}
@@ -93,23 +104,23 @@ export default function AboutPage() {
           </div>
 
           <div className="mt-10 flex flex-wrap items-center gap-3.5 border-t border-white/10 pt-8">
-            <Link
-              href="/work"
-              className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#121218] px-5 py-2.5 text-sm font-medium text-[#F6F6F9] transition-colors hover:border-[#FF3B8B]/60 hover:text-[#FF88BC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF5EA0]"
-            >
-              <span>Explore concepts &amp; work</span>
-              <ArrowRightIcon className="h-4 w-4" />
-            </Link>
-
             <a
               href={siteContent.googleDrive.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-[#FF3B8B]/35 bg-[#FF3B8B]/10 px-5 py-2.5 text-sm font-medium text-[#FF88BC] transition-colors hover:border-[#FF3B8B]/65 hover:text-[#FFB4D5] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF5EA0]"
+              className="btn-shimmer cta-pulse-halo inline-flex items-center gap-2 rounded-full bg-[#FF4794] px-5 py-2.5 text-sm font-semibold text-[#070709] shadow-[0_0_24px_rgba(255,71,148,0.28)] transition-all hover:-translate-y-0.5 hover:bg-[#FF63A4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               <span>{siteContent.googleDrive.buttonLabel}</span>
               <ArrowUpRightIcon className="h-4 w-4" />
             </a>
+
+            <Link
+              href="/work"
+              className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#121218] px-5 py-2.5 text-sm font-medium text-[#F6F6F9] transition-colors hover:border-[#FF3B8B]/60 hover:text-[#FF88BC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF5EA0]"
+            >
+              <span>Open Portfolio page</span>
+              <ArrowRightIcon className="h-4 w-4" />
+            </Link>
           </div>
         </div>
       </div>

@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ConceptCard } from "@/components/ConceptCard";
 import { DoMonogram } from "@/components/DoMonogram";
 import { ArrowRightIcon, ArrowUpRightIcon } from "@/components/Icons";
 import { MotionReveal } from "@/components/MotionReveal";
 import { ProfileCards } from "@/components/ProfileCards";
 import { ProjectCard } from "@/components/ProjectCard";
+import { SpotlightCard } from "@/components/SpotlightCard";
 import { siteContent } from "@/data/siteContent";
 
 export const metadata: Metadata = {
   title: "Portfolio",
-  description: `Work samples, Google Drive portfolio folder, and self-initiated concept projects by ${siteContent.owner.name}.`,
+  description: `Work samples and Google Drive portfolio folder for ${siteContent.owner.name}.`,
 };
 
 export default function WorkPage() {
@@ -32,26 +32,18 @@ export default function WorkPage() {
 
       {/* Google Drive Portfolio Folder Call to Action */}
       <MotionReveal className="mt-10">
-        <section
-          aria-label="External Google Drive portfolio samples"
-          className="relative overflow-hidden rounded-3xl border border-[#FF3B8B]/30 bg-gradient-to-r from-[#17111C] via-[#111117] to-[#0E0E14] p-7 sm:p-10"
-        >
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -right-12 -top-12 h-48 w-48 rounded-full bg-[#FF3B8B]/15 blur-3xl"
-          />
-
-          <div className="relative flex flex-col justify-between gap-6 md:flex-row md:items-center">
+        <SpotlightCard className="card-aura-frame rounded-3xl border border-[#FF3B8B]/32 bg-gradient-to-r from-[#17111C]/95 via-[#111117]/95 to-[#0E0E14]/95 p-7 sm:p-10">
+          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
             <div className="max-w-2xl">
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#FF88BC]">
                 Shared Samples Folder
               </p>
-              <h2 className="mt-2 font-display text-2xl font-semibold tracking-tight text-[#F6F6F9]">
-                Explore additional work samples on Google Drive
+              <h2 className="mt-2 font-display text-2xl font-semibold tracking-tight text-[#F6F6F9] sm:text-3xl">
+                Explore work samples on Google Drive
               </h2>
               <p className="mt-2.5 text-sm leading-relaxed text-[#B9B9C7]">
-                Open my shared Drive folder in a new tab to browse additional
-                deliverables and samples directly.
+                Open my shared Drive folder in a new tab to browse deliverables
+                and work samples directly.
               </p>
 
               <div className="mt-6 flex flex-wrap items-center gap-3.5">
@@ -59,7 +51,7 @@ export default function WorkPage() {
                   href={siteContent.googleDrive.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full bg-[#FF4794] px-6 py-3 text-sm font-semibold text-[#070709] shadow-[0_0_26px_rgba(255,71,148,0.3)] transition-all hover:bg-[#FF63A4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  className="btn-shimmer cta-pulse-halo inline-flex items-center gap-2 rounded-full bg-[#FF4794] px-6 py-3 text-sm font-semibold text-[#070709] shadow-[0_0_26px_rgba(255,71,148,0.3)] transition-all hover:-translate-y-0.5 hover:bg-[#FF63A4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 >
                   <span>{siteContent.googleDrive.buttonLabel}</span>
                   <ArrowUpRightIcon className="h-4 w-4" />
@@ -75,37 +67,24 @@ export default function WorkPage() {
               </div>
             </div>
 
-            <div className="hidden shrink-0 rounded-2xl border border-white/10 bg-[#09090D] p-5 md:block">
-              <DoMonogram size={68} decorative />
+            <div className="relative hidden shrink-0 items-center justify-center md:flex">
+              <div
+                aria-hidden="true"
+                className="orbit-slow pointer-events-none absolute -inset-5 rounded-full border border-[#FF3B8B]/20"
+              >
+                <span className="absolute left-1/2 top-0 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#FF4794] shadow-[0_0_12px_#FF4794]" />
+              </div>
+              <div
+                aria-hidden="true"
+                className="orbit-fast pointer-events-none absolute -inset-2 rounded-full border border-dashed border-white/15"
+              />
+              <div className="float-gentle relative rounded-2xl border border-white/10 bg-[#09090D] p-6 shadow-[0_0_40px_rgba(255,59,139,0.16)]">
+                <DoMonogram size={72} decorative />
+              </div>
             </div>
           </div>
-        </section>
+        </SpotlightCard>
       </MotionReveal>
-
-      {/* Self-Initiated Concept Studies */}
-      <section className="mt-16 border-t border-white/10 pt-14">
-        <MotionReveal>
-          <div className="max-w-3xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#FF88BC]">
-              {siteContent.work.conceptsEyebrow}
-            </p>
-            <h2 className="mt-2 font-display text-2xl font-semibold tracking-tight text-[#F6F6F9] sm:text-3xl">
-              {siteContent.work.conceptsHeading}
-            </h2>
-            <p className="mt-3 text-sm leading-relaxed text-[#B9B9C7] sm:text-base">
-              {siteContent.work.conceptsLead}
-            </p>
-          </div>
-        </MotionReveal>
-
-        <div className="mt-10 grid gap-6 lg:grid-cols-3">
-          {siteContent.concepts.map((concept, index) => (
-            <MotionReveal key={concept.id} delayMs={index * 90}>
-              <ConceptCard concept={concept} />
-            </MotionReveal>
-          ))}
-        </div>
-      </section>
 
       {hasProjects ? (
         <section className="mt-16 border-t border-white/10 pt-14">
@@ -121,7 +100,7 @@ export default function WorkPage() {
       ) : null}
 
       {/* Platform Profiles Reference */}
-      <section className="mt-16 border-t border-white/10 pt-14">
+      <MotionReveal className="mt-16 border-t border-white/10 pt-14">
         <div className="mb-8 max-w-2xl">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#FF88BC]">
             External Profiles
@@ -132,7 +111,7 @@ export default function WorkPage() {
         </div>
 
         <ProfileCards profiles={siteContent.profiles} />
-      </section>
+      </MotionReveal>
     </div>
   );
 }

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { DoMonogram } from "@/components/DoMonogram";
 import { ArrowUpRightIcon, MailIcon } from "@/components/Icons";
-import { buildMailtoUrl, siteContent } from "@/data/siteContent";
+import { buildGmailComposeUrl, siteContent } from "@/data/siteContent";
 import { getNavItems } from "@/lib/navigation";
 
 export function SiteFooter() {
@@ -32,11 +32,14 @@ export function SiteFooter() {
 
             <div className="mt-5">
               <a
-                href={buildMailtoUrl("Portfolio Inquiry — Dolapo Oseni")}
-                className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#121218] px-4 py-2 text-sm font-medium text-[#F5F5F7] transition-colors hover:border-[#FF3B8B]/60 hover:text-[#FF88BC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF5EA0]"
+                href={buildGmailComposeUrl("Portfolio Inquiry — Dolapo Oseni")}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-shimmer group inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#121218] px-4 py-2 text-sm font-medium text-[#F5F5F7] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#FF3B8B]/60 hover:text-[#FF88BC] hover:shadow-[0_0_24px_rgba(255,59,139,0.2)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF5EA0]"
               >
-                <MailIcon className="h-4 w-4 text-[#FF88BC]" />
+                <MailIcon className="h-4 w-4 text-[#FF88BC] transition-transform duration-200 group-hover:scale-110" />
                 <span>{siteContent.owner.email}</span>
+                <ArrowUpRightIcon className="h-3.5 w-3.5 text-[#A1A1B2] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#FF88BC]" />
               </a>
             </div>
           </div>

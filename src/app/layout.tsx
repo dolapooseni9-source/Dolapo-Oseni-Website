@@ -1,4 +1,7 @@
 import type { Metadata, Viewport } from "next";
+import { AmbientMotionCanvas } from "@/components/AmbientMotionCanvas";
+import { CustomCursor } from "@/components/CustomCursor";
+import { KineticAtmosphere } from "@/components/KineticAtmosphere";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SplashScreen } from "@/components/SplashScreen";
@@ -6,7 +9,7 @@ import { siteContent } from "@/data/siteContent";
 import "./globals.css";
 
 export const viewport: Viewport = {
-  themeColor: "#070709",
+  themeColor: "#060608",
   colorScheme: "dark",
 };
 
@@ -29,11 +32,11 @@ export const metadata: Metadata = {
     siteName: siteContent.owner.name,
     images: siteContent.about.portrait.src
       ? [
-          {
-            url: siteContent.about.portrait.src,
-            alt: siteContent.about.portrait.alt,
-          },
-        ]
+        {
+          url: siteContent.about.portrait.src,
+          alt: siteContent.about.portrait.alt,
+        },
+      ]
       : undefined,
   },
   twitter: {
@@ -63,7 +66,7 @@ export default function RootLayout({
 
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className="flex min-h-screen flex-col bg-[#070709] text-[#F5F5F7] antialiased">
+      <body className="flex min-h-screen flex-col bg-[#060608] text-[#F6F6F9] antialiased">
         <script
           dangerouslySetInnerHTML={{
             __html:
@@ -77,14 +80,19 @@ export default function RootLayout({
           Skip to main content
         </a>
 
+        <AmbientMotionCanvas />
+        <CustomCursor />
+        <KineticAtmosphere />
         <SplashScreen />
         <SiteHeader />
 
-        <main id="main-content" className="flex-1">
+        <main id="main-content" className="relative z-10 flex-1">
           {children}
         </main>
 
-        <SiteFooter />
+        <div className="relative z-10">
+          <SiteFooter />
+        </div>
 
         <script
           type="application/ld+json"

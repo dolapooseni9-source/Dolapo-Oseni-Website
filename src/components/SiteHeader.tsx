@@ -6,7 +6,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { DoMonogram } from "@/components/DoMonogram";
 import { ArrowUpRightIcon, CloseIcon, MenuIcon } from "@/components/Icons";
 import {
-  buildMailtoUrl,
+  buildGmailComposeUrl,
   hasRealCalendlyUrl,
   siteContent,
 } from "@/data/siteContent";
@@ -22,14 +22,15 @@ export function SiteHeader() {
   const menuId = useId();
   const toggleBtnRef = useRef<HTMLButtonElement>(null);
 
-  const callHref = hasRealCalendlyUrl()
+  const isCalendlyReady = hasRealCalendlyUrl();
+  const callHref = isCalendlyReady
     ? siteContent.owner.calendlyUrl.trim()
-    : buildMailtoUrl(
+    : buildGmailComposeUrl(
         siteContent.contact.callRequestSubject,
         siteContent.contact.callRequestBody,
       );
-  const callIsExternal = hasRealCalendlyUrl();
-  const callLabel = callIsExternal
+  const callIsExternal = true;
+  const callLabel = isCalendlyReady
     ? siteContent.contact.callConfiguredLabel
     : siteContent.contact.callFallbackLabel;
 
@@ -112,7 +113,7 @@ export function SiteHeader() {
                 key={item.href}
                 href={item.href}
                 aria-current={isActive ? "page" : undefined}
-                className={`relative rounded-full px-4 py-1.5 text-sm font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF5EA0] ${
+                className={`relative whitespace-nowrap rounded-full px-3 py-1.5 text-[13px] font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF5EA0] lg:px-3.5 lg:text-sm ${
                   isActive
                     ? "bg-white/10 text-[#F6F6F9]"
                     : "text-[#B9B9C7] hover:bg-white/5 hover:text-[#F6F6F9]"
@@ -135,7 +136,7 @@ export function SiteHeader() {
             href={callHref}
             target={callIsExternal ? "_blank" : undefined}
             rel={callIsExternal ? "noopener noreferrer" : undefined}
-            className="inline-flex items-center gap-1.5 rounded-full bg-[#FF4794] px-4 py-2 text-sm font-semibold text-[#070709] shadow-[0_0_24px_rgba(255,71,148,0.28)] transition-all duration-200 hover:bg-[#FF63A4] hover:shadow-[0_0_32px_rgba(255,71,148,0.45)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            className="btn-shimmer inline-flex items-center gap-1.5 rounded-full bg-[#FF4794] px-4 py-2 text-sm font-semibold text-[#070709] shadow-[0_0_24px_rgba(255,71,148,0.28)] transition-all duration-200 hover:bg-[#FF63A4] hover:shadow-[0_0_32px_rgba(255,71,148,0.45)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
             <span>{callLabel}</span>
             {callIsExternal ? <ArrowUpRightIcon className="h-3.5 w-3.5" /> : null}
@@ -238,12 +239,26 @@ export function SiteHeader() {
               {callIsExternal ? <ArrowUpRightIcon className="h-4 w-4" /> : null}
             </a>
 
-            <p className="text-center font-mono text-xs text-[#A1A1B2]">
-              {siteContent.owner.email}
-            </p>
+            <div className="text-center">
+              <a
+                href={buildGmailComposeUrl("Portfolio Inquiry — Dolapo Oseni")}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 font-mono text-xs text-[#A1A1B2] underline decoration-white/20 underline-offset-4 transition-colors hover:text-[#FF88BC]"
+              >
+                <span>{siteContent.owner.email}</span>
+                <ArrowUpRightIcon className="h-3 w-3" />
+              </a>
+            </div>
           </div>
         </div>
       ) : null}
+      {/* Scroll progress laser hairline */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] origin-left bg-gradient-to-r from-[#FF3B8B] via-[#FF88BC] to-[#FF3B8B] transition-transform duration-75"
+        style={{ transform: `scaleX(${scrollProgress})` }}
+      />
     </header>
   );
 }

@@ -11,8 +11,8 @@ interface MotionRevealProps {
 /**
  * Progressive scroll-reveal container:
  * - Content renders visible in SSR so crawlers and no-JS visitors always see everything.
- * - Below-the-fold items subtly rise into view on scroll using IntersectionObserver,
- *   while honoring `prefers-reduced-motion: reduce`.
+ * - Below-the-fold items enter with a smooth kinetic mask, scale, and slide transition
+ *   when intersecting the viewport, while honoring `prefers-reduced-motion: reduce`.
  */
 export function MotionReveal({
   children,
@@ -31,7 +31,7 @@ export function MotionReveal({
     }
 
     const rect = el.getBoundingClientRect();
-    if (rect.top <= window.innerHeight * 0.92) {
+    if (rect.top <= window.innerHeight * 0.94) {
       el.dataset.revealState = "visible";
       return;
     }
@@ -48,7 +48,7 @@ export function MotionReveal({
           }
         }
       },
-      { threshold: 0.08, rootMargin: "0px 0px -30px 0px" },
+      { threshold: 0.06, rootMargin: "0px 0px -24px 0px" },
     );
 
     observer.observe(el);

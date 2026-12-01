@@ -27,20 +27,6 @@ export interface ServiceGroup {
   items: string[];
 }
 
-export interface ConceptProject {
-  slug: string;
-  id: string;
-  title: string;
-  category: string;
-  badge: "Self-initiated concept — not client work";
-  tagline: string;
-  summary: string;
-  fictionalBrief: string;
-  demonstrates: string[];
-  disclaimer: string;
-  mockupKind: "shopify" | "service-web" | "mobile-chatbot";
-}
-
 export interface ProjectItem {
   id: string;
   title: string;
@@ -60,6 +46,26 @@ export interface ReviewItem {
   category: string;
   reviewerName: string;
   quote: string;
+}
+
+export interface PillarGroup {
+  id: string;
+  index: string;
+  title: string;
+  summary: string;
+  items: string[];
+}
+
+export interface ReasonItem {
+  id: string;
+  title: string;
+  description: string;
+}
+
+export interface ProcessStepItem {
+  step: string;
+  title: string;
+  description: string;
 }
 
 export interface SiteContent {
@@ -113,9 +119,26 @@ export interface SiteContent {
     eyebrow: string;
     heading: string;
     lead: string;
-    conceptsEyebrow: string;
-    conceptsHeading: string;
-    conceptsLead: string;
+  };
+  whyChooseMe: {
+    eyebrow: string;
+    headline: string;
+    intro: string;
+    pillarsEyebrow: string;
+    pillarsHeading: string;
+    pillarsLead: string;
+    pillars: PillarGroup[];
+    reasonsEyebrow: string;
+    reasonsHeading: string;
+    reasonsLead: string;
+    reasons: ReasonItem[];
+    processEyebrow: string;
+    processHeading: string;
+    processLead: string;
+    processSteps: ProcessStepItem[];
+    featuredReviewIds: string[];
+    ctaHeading: string;
+    ctaLead: string;
   };
   reviewsMeta: {
     eyebrow: string;
@@ -137,7 +160,6 @@ export interface SiteContent {
     callRequestBody: string;
   };
   profiles: ProfileLink[];
-  concepts: ConceptProject[];
   projects: ProjectItem[];
   reviews: ReviewItem[];
 }
@@ -150,7 +172,7 @@ export const siteContent: SiteContent = {
     email: "dolapooseni9@gmail.com",
     // Paste your public Calendly event URL here (example: "https://calendly.com/your-handle/30min").
     // Leave empty ("") to show the email-based "Request a call" option instead.
-    calendlyUrl: "",
+    calendlyUrl: "https://calendly.com/dolapooseni9/30min",
     availabilityLabel: "Open to select freelance collaborations",
   },
   seo: {
@@ -166,13 +188,13 @@ export const siteContent: SiteContent = {
     headlineAccent: "clarity, momentum, and growth.",
     subheadline:
       "Designing and building responsive websites, Shopify storefronts, mobile experiences, AI video, and growth systems—with clear communication from kickoff to delivery.",
-    primaryCtaLabel: "Explore work & concepts",
+    primaryCtaLabel: "Explore portfolio",
     secondaryCtaLabel: "View Portfolio & Samples",
   },
   intro: {
     heading: "Thoughtful execution across design, build, and growth",
     paragraphs: [
-      "Welcome to my personal portfolio. This space brings together the services I offer, self-initiated design and development concepts, verified client testimonials, and direct ways to start a conversation.",
+      "Welcome to my personal portfolio. This space brings together the services I offer, my shared work samples, client testimonials, and direct ways to start a conversation.",
       "Whether you are launching a new storefront, refining your digital presence, or automating recurring workflows, every engagement stays structured, transparent, and easy to follow.",
     ],
   },
@@ -236,7 +258,7 @@ export const siteContent: SiteContent = {
     bioParagraphs: [
       "I am Dolapo Oseni, an independent freelancer supporting businesses and creators across website design and development, Shopify storefronts, mobile apps, chatbots, AI video, marketing, and operations.",
       "My approach centers on listening closely to project goals, keeping communication plain and dependable, and delivering polished work without unnecessary complexity.",
-      "You can browse my self-initiated concepts, inspect my Google Drive portfolio samples, read client feedback, or reach out directly by email to discuss an upcoming collaboration.",
+      "You can inspect my Google Drive portfolio samples, read client feedback, or reach out directly by email to discuss an upcoming collaboration.",
     ],
     portrait: {
       src: "/images/dolapo-portrait.jpg",
@@ -244,13 +266,132 @@ export const siteContent: SiteContent = {
     },
   },
   work: {
-    eyebrow: "Portfolio & Concepts",
-    heading: "Work Samples & Concept Studies",
-    lead: "Browse original, self-initiated concepts created to demonstrate capability across e-commerce, web design, and mobile/chatbot UX, alongside my shared Google Drive portfolio folder.",
-    conceptsEyebrow: "Original Showcase",
-    conceptsHeading: "Self-initiated concepts",
-    conceptsLead:
-      "Each study below is an original fictional concept built to demonstrate layout craft, responsive structure, and interface thinking—clearly separated from paid client work.",
+    eyebrow: "Portfolio",
+    heading: "Work Samples & Portfolio",
+    lead: "Explore my shared Google Drive portfolio folder and connect across my active freelance marketplaces.",
+  },
+  whyChooseMe: {
+    eyebrow: "Why Work With Me",
+    headline:
+      "One flexible digital partner. A clearer way to move your project forward.",
+    intro:
+      "I help businesses create and support their digital presence across websites, e-commerce, design, content, marketing, and digital operations. Whether you need help with one part of a project or several connected services, we can focus on what makes sense for your goals.",
+    pillarsEyebrow: "Service Pillars",
+    pillarsHeading: "Connected capabilities organized around your goals",
+    pillarsLead:
+      "From visual design and responsive builds to ongoing content and operational support, services can be scoped individually or combined into one workflow.",
+    pillars: [
+      {
+        id: "websites-digital-experiences",
+        index: "01",
+        title: "Websites & Digital Experiences",
+        summary:
+          "Interfaces, online stores, apps, and conversational tools structured for usability across desktop and mobile.",
+        items: [
+          "Website design and development",
+          "UX/UI design",
+          "E-commerce and Shopify development",
+          "Mobile app development",
+          "Chatbot development",
+        ],
+      },
+      {
+        id: "content-marketing-support",
+        index: "02",
+        title: "Content & Marketing Support",
+        summary:
+          "Consistent audience communication and visual media support across channels after or alongside a build.",
+        items: [
+          "AI video",
+          "Social media marketing",
+          "Email marketing",
+          "YouTube automation",
+        ],
+      },
+      {
+        id: "consulting-project-support",
+        index: "03",
+        title: "Consulting & Project Support",
+        summary:
+          "Structured coordination, planning support, and practical assistance to keep tasks moving smoothly.",
+        items: [
+          "Consulting",
+          "Project management",
+          "Virtual assistance",
+        ],
+      },
+    ],
+    reasonsEyebrow: "Reasons to Work With Me",
+    reasonsHeading: "Practical support without unnecessary complexity",
+    reasonsLead:
+      "A clear look at how combining design, build, content, and operational capabilities helps keep projects focused.",
+    reasons: [
+      {
+        id: "connected-support",
+        title: "Connected support",
+        description:
+          "I offer services across design, development, content, marketing, and digital operations, helping keep related parts of a project aligned.",
+      },
+      {
+        id: "scope-that-fits",
+        title: "A scope that fits the project",
+        description:
+          "You can reach out about a single defined task or coordinate a broader set of services tailored to your priorities.",
+      },
+      {
+        id: "design-practical-thinking",
+        title: "Design and practical thinking",
+        description:
+          "Bringing website design, UX/UI, and development together helps translate layout decisions into clear, usable interfaces.",
+      },
+      {
+        id: "support-beyond-launch",
+        title: "Support beyond a website launch",
+        description:
+          "Beyond building a website or Shopify store, I also offer AI video, social media marketing, email marketing, YouTube automation, and virtual assistance.",
+      },
+      {
+        id: "clear-collaboration",
+        title: "Clear collaboration",
+        description:
+          "My approach focuses on plain-language communication, organized priorities, and straightforward updates from kickoff to delivery.",
+      },
+    ],
+    processEyebrow: "Proposed Approach",
+    processHeading: "How working together can go",
+    processLead:
+      "A flexible four-step collaboration flow tailored around each project's agreed scope and priorities.",
+    processSteps: [
+      {
+        step: "01",
+        title: "Share the goal",
+        description: "Tell me what you need help with.",
+      },
+      {
+        step: "02",
+        title: "Set the scope",
+        description:
+          "Identify the services and priorities that fit the project.",
+      },
+      {
+        step: "03",
+        title: "Create and refine",
+        description: "Work through the design, content, or development.",
+      },
+      {
+        step: "04",
+        title: "Wrap up or continue",
+        description:
+          "Complete the agreed work or discuss further support.",
+      },
+    ],
+    featuredReviewIds: [
+      "review-madison-hayes",
+      "review-daniel-parker",
+      "review-harper-collins",
+    ],
+    ctaHeading: "Have a project in mind?",
+    ctaLead: "Tell me what you're working on and what support you need.",
   },
   reviewsMeta: {
     eyebrow: "Feedback",
@@ -311,71 +452,6 @@ export const siteContent: SiteContent = {
       label: "Fiverr",
       url: "https://www.fiverr.com/s/AGpNWN4",
       handleNote: "Service profile",
-    },
-  ],
-  concepts: [
-    {
-      slug: "sable-and-silk-storefront",
-      id: "concept-shopify",
-      title: "Sable & Silk — Botanical Storefront",
-      category: "Shopify Development & E-Commerce",
-      badge: "Self-initiated concept — not client work",
-      tagline:
-        "Fictional luxury e-commerce storefront architecture demonstrating collection browsing, product cards, and mobile checkout-ready UI.",
-      summary:
-        "A dark editorial Shopify storefront concept for a fictional botanical skincare brand, focusing on calm visual pacing, variant selection, and clear shopping cart drawer ergonomics.",
-      fictionalBrief:
-        "Fictional brief: Sable & Silk is an imagined modern skincare studio seeking an uncluttered online storefront where shoppers can explore signature serums by routine, inspect ingredient highlights, and preview a slide-over shopping bag on any screen size.",
-      demonstrates: [
-        "Shopify-style collection filtering and product card hierarchy",
-        "Responsive variant selector and accessible shopping bag UI states",
-        "High-contrast editorial typography paired with dark storefront merchandising",
-      ],
-      disclaimer:
-        "Static front-end concept demonstration only. No Shopify store, live inventory, payment processor, or checkout backend is connected.",
-      mockupKind: "shopify",
-    },
-    {
-      slug: "kestrel-advisory-web",
-      id: "concept-service-web",
-      title: "Kestrel Advisory — Studio & Service Web",
-      category: "Website Design & UX/UI Design",
-      badge: "Self-initiated concept — not client work",
-      tagline:
-        "Fictional service-business website demonstrating structured service clarity, responsive layout adaptation, and clear consultation CTAs.",
-      summary:
-        "A responsive multi-breakpoint website concept for a fictional independent business advisory practice, built to show how complex service offerings become approachable across desktop and mobile.",
-      fictionalBrief:
-        "Fictional brief: Kestrel Advisory is an imagined boutique operations consultancy needing a high-trust web presence that presents tiered advisory scopes, answers key onboarding questions, and guides visitors smoothly to request an introductory call.",
-      demonstrates: [
-        "Responsive desktop-to-mobile grid structure and typographic scale",
-        "Clear service breakdown and scannable consultation pathways",
-        "Consistent focus states, readable dark-surface contrast, and balanced whitespace",
-      ],
-      disclaimer:
-        "Static front-end concept demonstration only. Kestrel Advisory is a fictional brand and does not represent a paid client engagement.",
-      mockupKind: "service-web",
-    },
-    {
-      slug: "nori-assist-chatbot",
-      id: "concept-mobile-chatbot",
-      title: "Nori Assist — Client App & Chatbot UI",
-      category: "Mobile App Development & Chatbot Development",
-      badge: "Self-initiated concept — not client work",
-      tagline:
-        "Fictional mobile companion app and scripted support assistant with an interactive static front-end conversation preview.",
-      summary:
-        "A mobile-first onboarding companion and customer support chatbot interface concept for a fictional service workspace, pairing quick-reply question chips with clean status cards.",
-      fictionalBrief:
-        "Fictional brief: Nori Assist is an imagined mobile portal designed to help busy customers check milestone status and get instant answers to common scheduling and onboarding questions outside business hours.",
-      demonstrates: [
-        "Mobile app card layout, touch-friendly spacing, and bottom-bar ergonomics",
-        "Structured quick-reply chatbot conversation flow and clear fallback handoff",
-        "Accessible interactive state transitions without external backend calls",
-      ],
-      disclaimer:
-        "Interactive static front-end demo only. All prompt replies are pre-written in the browser UI—no live AI model, chatbot API, or database is connected.",
-      mockupKind: "mobile-chatbot",
     },
   ],
   // Add real paid client project case studies here when ready to publish them.
