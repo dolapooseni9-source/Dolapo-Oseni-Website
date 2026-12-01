@@ -62,21 +62,7 @@ export default function HomePage() {
         </div>
 
         <div className="relative mx-auto max-w-6xl px-5 pb-16 pt-20 sm:px-8 sm:pb-24 sm:pt-28 lg:pb-28 lg:pt-32">
-          <div className="animate-fade-rise inline-flex flex-wrap items-center gap-2.5 rounded-full border border-white/14 bg-[#101016]/90 px-4 py-1.5 text-xs font-medium text-[#D6D6E0] backdrop-blur-md">
-            <span className="inline-flex items-center gap-2 text-[#FF88BC]">
-              <span
-                aria-hidden="true"
-                className="radar-ping relative inline-flex h-2 w-2 rounded-full bg-[#FF3B8B] shadow-[0_0_12px_#FF3B8B]"
-              />
-              {siteContent.hero.eyebrow}
-            </span>
-            <span aria-hidden="true" className="text-white/25">
-              /
-            </span>
-            <span>{siteContent.owner.availabilityLabel}</span>
-          </div>
-
-          <h1 className="animate-fade-rise animate-delay-1 mt-8 max-w-5xl font-display text-4xl font-semibold leading-[1.06] tracking-[-0.035em] text-[#F6F6F9] sm:text-6xl lg:text-[4.65rem]">
+          <h1 className="animate-fade-rise max-w-5xl font-display text-4xl font-semibold leading-[1.06] tracking-[-0.035em] text-[#F6F6F9] sm:text-6xl lg:text-[4.65rem]">
             <span>{siteContent.hero.headlinePrefix}</span>
             <span className="text-gradient-pink">
               {siteContent.hero.headlineAccent}
